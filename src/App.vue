@@ -1,10 +1,11 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 
 const router = useRouter()
 const route = useRoute()
 const mobileMenuOpen = ref(false)
+const theme = ref('light')
 
 const toggleMobileMenu = () => {
   mobileMenuOpen.value = !mobileMenuOpen.value
@@ -15,11 +16,50 @@ const navigateTo = (path) => {
   mobileMenuOpen.value = false
 }
 
+const toggleTheme = () => {
+  theme.value = theme.value === 'light' ? 'dark' : 'light'
+}
+
+const initializeTheme = () => {
+  try {
+    const savedTheme = localStorage.getItem('careerTheme')
+    if (savedTheme) {
+      theme.value = savedTheme
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+      theme.value = prefersDark ? 'dark' : 'light'
+    }
+  } catch {
+    theme.value = 'light'
+  }
+  applyTheme()
+}
+
+const applyTheme = () => {
+  document.documentElement.setAttribute('data-theme', theme.value)
+}
+
+watch(theme, (newTheme) => {
+  try {
+    localStorage.setItem('careerTheme', newTheme)
+    applyTheme()
+  } catch {
+    console.error('Failed to save theme preference')
+  }
+})
+
+onMounted(() => {
+  initializeTheme()
+})
+
 const navLinks = [
   { path: '/', label: 'Home', icon: 'fas fa-home' },
   { path: '/career-path', label: 'Careers', icon: 'fas fa-briefcase' },
   { path: '/quiz', label: 'Quiz', icon: 'fas fa-tasks' },
-  { path: '/subjects', label: 'Subjects', icon: 'fas fa-book' }
+  { path: '/subjects', label: 'Subjects', icon: 'fas fa-book' },
+  { path: '/login', label: 'Login', icon: 'fas fa-sign-in-alt' },
+  { path: '/register', label: 'Register', icon: 'fas fa-user-plus' },
+  { path: '/dashboard', label: 'Dashboard', icon: 'fas fa-tachometer-alt' }
 ]
 </script>
 
@@ -51,6 +91,10 @@ const navLinks = [
             </router-link>
           </li>
         </ul>
+
+        <button class="theme-toggle-btn" @click="toggleTheme" :title="`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`">
+          <i :class="theme === 'light' ? 'fas fa-moon' : 'fas fa-sun'"></i>
+        </button>
       </div>
     </nav>
 
