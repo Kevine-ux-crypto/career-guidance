@@ -20,8 +20,8 @@ const navLinks = [
   { path: '/career-path', label: 'Careers', icon: 'fas fa-briefcase' },
   { path: '/quiz', label: 'Quiz', icon: 'fas fa-tasks' },
   { path: '/subjects', label: 'Subjects', icon: 'fas fa-book' },
-  { path: '/login', label: 'Login', icon: 'fas fa-sign-in-alt' },
-  { path: '/register', label: 'Register', icon: 'fas fa-user-plus' },
+  { path: '/Login', label: 'Login', icon: 'fas fa-sign-in-alt' },
+  { path: '/Register', label: 'Register', icon: 'fas fa-user-plus' },
   { path: '/dashboard', label: 'Dashboard', icon: 'fas fa-tachometer-alt' }
 ]
 </script>

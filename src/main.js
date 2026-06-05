@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
-import './theme.css'
+
 
 // Import views
 import Home from './views/Home.vue'
